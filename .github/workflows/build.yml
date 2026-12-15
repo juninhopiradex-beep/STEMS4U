@@ -72,7 +72,7 @@ jobs:
           ditto -c -k --keepParent pkg/STEMS4U STEMS4U-macOS-Intel.zip
           unzip -l STEMS4U-macOS-Intel.zip | grep "Guia rapido e licenca.pdf"
       - uses: actions/upload-artifact@v4
-        with: { name: STEMS4U-macOS-Intel, path: STEMS4U-macOS-Intel.zip }
+        with: { retention-days: 7, name: STEMS4U-macOS-Intel, path: STEMS4U-macOS-Intel.zip }
       - name: Verificar que corre em macOS 10.15
         continue-on-error: true
         run: bash packaging/ci_run.sh bash packaging/check_macos_min.sh dist/STEMS4U.app 10.15
@@ -100,7 +100,7 @@ jobs:
           ditto -c -k --keepParent pkg/STEMS4U STEMS4U-macOS-AppleSilicon.zip
           unzip -l STEMS4U-macOS-AppleSilicon.zip | grep "Guia rapido e licenca.pdf"
       - uses: actions/upload-artifact@v4
-        with: { name: STEMS4U-macOS-AppleSilicon, path: STEMS4U-macOS-AppleSilicon.zip }
+        with: { retention-days: 7, name: STEMS4U-macOS-AppleSilicon, path: STEMS4U-macOS-AppleSilicon.zip }
       - run: bash packaging/ci_run.sh dist/STEMS4U.app/Contents/MacOS/STEMS4U selftest
       - run: bash packaging/publish_release.sh STEMS4U-macOS-AppleSilicon.zip
 
@@ -123,7 +123,7 @@ jobs:
           if (-not $n) { throw 'Guia em PDF em falta no zip' }
         shell: pwsh
       - uses: actions/upload-artifact@v4
-        with: { name: STEMS4U-Windows, path: STEMS4U-Windows.zip }
+        with: { retention-days: 7, name: STEMS4U-Windows, path: STEMS4U-Windows.zip }
       - run: bash packaging/ci_run.sh dist/STEMS4U/STEMS4U.exe selftest
         shell: bash
       - run: bash packaging/publish_release.sh STEMS4U-Windows.zip
